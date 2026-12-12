@@ -1,0 +1,10 @@
+gamma_coh = 0.0090;  small-g slopes: dP 1.99, C_max 0.99
+  g/gamma_coh = 0.103:  dP = 0.0040,  C_max = 0.067
+  g/gamma_coh = 0.274:  dP = 0.0262,  C_max = 0.171
+  g/gamma_coh = 1.072:  dP = 0.1942,  C_max = 0.494
+  g/gamma_coh = 2.840:  dP = 0.3695,  C_max = 0.740
+  g/gamma_coh = 9.144:  dP = 0.4616,  C_max = 0.904
+  dP first exceeds 0.01: g/gamma_coh = 0.185
+  dP first exceeds 0.05: g/gamma_coh = 0.404
+  C_max first exceeds 0.05: g/gamma_coh = 0.085
+  C_max first exceeds 0.1: g/gamma_coh = 0.185

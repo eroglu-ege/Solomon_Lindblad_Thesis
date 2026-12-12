@@ -1,0 +1,36 @@
+A) coupling sweep, Delta = 0, no pure dephasing
+  gamma_t/gamma_q = 0.5    gamma_coh = 0.00900  (gamma_q(2n+1)/2 / gamma_coh = 0.67)
+    dP: slope 1.99, prefactor 0.36   C_max: slope 0.99, prefactor 0.63
+    dP at x=0.3: 0.0308   at x=1: 0.181   at x=11: 0.473   C_max at x=11: 0.919
+    dP > 0.01 from x = 0.164,  > 0.05 from x = 0.396
+  gamma_t/gamma_q = 0.1    gamma_coh = 0.00660  (gamma_q(2n+1)/2 / gamma_coh = 0.91)
+    dP: slope 1.99, prefactor 0.29   C_max: slope 0.99, prefactor 0.56
+    dP at x=0.3: 0.0255   at x=1: 0.161   at x=11: 0.468   C_max at x=11: 0.905
+    dP > 0.01 from x = 0.183,  > 0.05 from x = 0.440
+  gamma_t/gamma_q = 0.01   gamma_coh = 0.00606  (gamma_q(2n+1)/2 / gamma_coh = 0.99)
+    dP: slope 1.98, prefactor 0.27   C_max: slope 0.99, prefactor 0.54
+    dP at x=0.3: 0.0241   at x=1: 0.155   at x=11: 0.466   C_max at x=11: 0.900
+    dP > 0.01 from x = 0.188,  > 0.05 from x = 0.454
+  gamma_t/gamma_q = 0.001  gamma_coh = 0.00601  (gamma_q(2n+1)/2 / gamma_coh = 1.00)
+    dP: slope 1.98, prefactor 0.27   C_max: slope 0.99, prefactor 0.53
+    dP at x=0.3: 0.0239   at x=1: 0.155   at x=11: 0.467   C_max at x=11: 0.899
+    dP > 0.01 from x = 0.189,  > 0.05 from x = 0.455
+  reference (ratio 0.5) vs fig2_coupling.npz: max relative deviation 3.7e-03
+  t_end check (ratio 0.001, x=0.1): dP(1500) = 0.00288, dP(6000) = 0.00288
+  t_end check (ratio 0.001, x=1.0): dP(1500) = 0.15471, dP(6000) = 0.15471
+  t_end check (ratio 0.001, x=11): dP(1500) = 0.46656, dP(6000) = 0.47004
+
+B) detuning sweep, gamma_t/gamma_q = 0.01, g/gamma_coh = 5.6 fixed
+  plateau (g/Delta >= 1): dP = 0.317 .. 0.331
+  slope over g/Delta < 0.12: 1.86;  dP/(g/Delta)^2 at g/Delta = 0.05: 3.70;  C_max/(g/Delta) there: 3.81
+  dP at g/Delta = 0.05: 0.0093  (falls below 0.01 at g/Delta = 0.052)
+
+C) dephasing sweep, gamma_t/gamma_q = 0.01, T1/T2 from 0.5 to 10
+  x0 = 0.28: dP 0.0213 -> 0.00026,  x 0.280 -> 0.0140,  slope in x (x<0.3) 1.43,  ratio to coupling curve at end 4.56
+  x0 = 0.56: dP 0.0703 -> 0.00105,  x 0.560 -> 0.0280,  slope in x (x<0.3) 1.49,  ratio to coupling curve at end 4.55
+  x0 = 1.67: dP 0.2540 -> 0.00887,  x 1.670 -> 0.0835,  slope in x (x<0.3) 1.51,  ratio to coupling curve at end 4.37
+
+D) validity-map thresholds over all runs with gamma_t/gamma_q = 0.01
+  dP < 0.01: largest x with dP < thr = 0.158;  smallest x with dP >= thr = 0.057
+  dP < 0.05: largest x with dP < thr = 0.392;  smallest x with dP >= thr = 0.138
+  detuning / coupling curve at same x: up to 12.7x

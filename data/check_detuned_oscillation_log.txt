@@ -1,0 +1,2 @@
+g/Delta = 0.1: max deviation 0.0348 at t = 6.12;  period T = 12.22 (T/2 = 6.11);  amplitude 4g^2/Omega^2 = 0.0385
+g/Delta = 0.05: max deviation 0.0094 at t = 3.10;  period T = 6.20 (T/2 = 3.10);  amplitude 4g^2/Omega^2 = 0.0099

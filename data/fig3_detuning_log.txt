@@ -1,0 +1,7 @@
+g = 0.05, g/gamma_coh = 5.56; dashed line at Delta = g
+  g/Delta = 2.000 (Delta/gamma_coh =    2.8): dP = 0.3355, C_max = 0.851
+  g/Delta = 1.032 (Delta/gamma_coh =    5.4): dP = 0.3653, C_max = 0.849
+  g/Delta = 0.484 (Delta/gamma_coh =   11.5): dP = 0.3164, C_max = 0.831
+  g/Delta = 0.207 (Delta/gamma_coh =   26.9): dP = 0.1194, C_max = 0.626
+  g/Delta = 0.097 (Delta/gamma_coh =   57.3): dP = 0.0328, C_max = 0.352
+  g/Delta = 0.050 (Delta/gamma_coh =  111.1): dP = 0.0094, C_max = 0.192

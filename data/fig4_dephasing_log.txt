@@ -1,0 +1,8 @@
+g/gamma_coh^(0) is the value without pure dephasing (T2 = 2 T1)
+  g/gamma_t = 0.10 (g/gamma_coh^(0) = 0.06): dP 0.0012 (T2=2T1) -> 0.0000 (T2=0.1T1);  C_max 0.036 -> 0.005
+  g/gamma_t = 0.22 (g/gamma_coh^(0) = 0.12): dP 0.0056 (T2=2T1) -> 0.0001 (T2=0.1T1);  C_max 0.079 -> 0.010
+  g/gamma_t = 0.50 (g/gamma_coh^(0) = 0.28): dP 0.0269 (T2=2T1) -> 0.0003 (T2=0.1T1);  C_max 0.174 -> 0.023
+  g/gamma_t = 0.86 (g/gamma_coh^(0) = 0.48): dP 0.0681 (T2=2T1) -> 0.0008 (T2=0.1T1);  C_max 0.280 -> 0.039
+  g/gamma_t = 1.00 (g/gamma_coh^(0) = 0.56): dP 0.0858 (T2=2T1) -> 0.0011 (T2=0.1T1);  C_max 0.316 -> 0.046
+  g/gamma_t = 1.95 (g/gamma_coh^(0) = 1.08): dP 0.1962 (T2=2T1) -> 0.0042 (T2=0.1T1);  C_max 0.497 -> 0.088
+  g/gamma_t = 3.00 (g/gamma_coh^(0) = 1.67): dP 0.2801 (T2=2T1) -> 0.0095 (T2=0.1T1);  C_max 0.615 -> 0.134

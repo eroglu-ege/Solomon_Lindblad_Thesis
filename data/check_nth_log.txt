@@ -1,0 +1,25 @@
+A) coupling, Delta = 0: delta_P and C_max at the same g/gamma_coh
+  n_th = 0.1: gamma_coh = 0.00900
+  n_th = 0.0: gamma_coh = 0.00750
+  x = 0.01 : dP 3.837e-05 (n=0.1) 3.782e-05 (n=0)  rel -1%   C_max rel -3%
+  x = 0.03 : dP 3.454e-04 (n=0.1) 3.398e-04 (n=0)  rel -2%   C_max rel -3%
+  x = 0.1  : dP 3.792e-03 (n=0.1) 3.730e-03 (n=0)  rel -2%   C_max rel -3%
+  x = 0.3  : dP 3.093e-02 (n=0.1) 3.047e-02 (n=0)  rel -1%   C_max rel -3%
+  x = 1.0  : dP 1.810e-01 (n=0.1) 1.795e-01 (n=0)  rel -1%   C_max rel -2%
+  x = 3.0  : dP 3.773e-01 (n=0.1) 3.760e-01 (n=0)  rel -0%   C_max rel -1%
+  x = 11.0 : dP 4.732e-01 (n=0.1) 4.730e-01 (n=0)  rel -0%   C_max rel -0%
+  slopes (x <= 0.3), n_th = 0.1: dP 1.97, C_max 0.99
+  slopes (x <= 0.3), n_th = 0.0: dP 1.97, C_max 0.99
+
+B) detuning, g/gamma_coh = 5.6: delta_P at the same g/Delta
+  g/Delta = 0.05: 9.412e-03 (n=0.1) 9.405e-03 (n=0)  rel -0%
+  g/Delta = 0.1 : 3.477e-02 (n=0.1) 3.472e-02 (n=0)  rel -0%
+  g/Delta = 0.2 : 1.137e-01 (n=0.1) 1.134e-01 (n=0)  rel -0%
+  g/Delta = 0.5 : 3.242e-01 (n=0.1) 3.227e-01 (n=0)  rel -0%
+  g/Delta = 1.0 : 3.696e-01 (n=0.1) 3.678e-01 (n=0)  rel -1%
+  g/Delta = 2.0 : 3.362e-01 (n=0.1) 3.354e-01 (n=0)  rel -0%
+
+C) dephasing: delta_P at the same T1/T2, same g/gamma_coh^(0)
+  x0 = 0.28: T1/T2=0.5 : rel -1%,  T1/T2=2.0 : rel -1%,  T1/T2=10.0: rel -0%
+  x0 = 0.56: T1/T2=0.5 : rel -1%,  T1/T2=2.0 : rel -1%,  T1/T2=10.0: rel -0%
+  x0 = 1.67: T1/T2=0.5 : rel -0%,  T1/T2=2.0 : rel -1%,  T1/T2=10.0: rel -0%

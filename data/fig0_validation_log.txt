@@ -1,0 +1,3 @@
+closed system: max |P_num - P_analytic| = 1.30e-05
+full l1-coherence vs 2|c|: max difference = 3.09e-16
+weak coupling g/gamma_coh = 0.05: delta_P = 9.58e-04

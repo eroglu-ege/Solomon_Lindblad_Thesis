@@ -1,0 +1,2 @@
+weak  : g/gamma_coh = 0.30, delta_P = 0.0309, C_max = 0.186
+strong: g/gamma_coh = 11.11, delta_P = 0.4777, C_max = 0.922
