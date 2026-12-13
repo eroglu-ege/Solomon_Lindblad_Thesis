@@ -27,6 +27,8 @@ analysis/
   check_convergence.py       robustness: tighter mesolve tolerances
   check_nth.py               robustness: n_th = 0 vs 0.1
   check_detuned_oscillation.py  supports Sec. 4.3
+  check_scaling_estimate.py  leading-order error estimate vs Lindblad (App. B)
+  check_thresholds.py        x at which delta_P reaches 1 % and 5 % (Secs. 4.5, 5.2)
   run_all.sh                 runs everything
 data/                        results (.npz) and logs of the key numbers
 figures/                     figures as used in the thesis

@@ -12,3 +12,5 @@ python check_long_lived.py
 python check_convergence.py
 python check_nth.py
 python check_detuned_oscillation.py
+python check_scaling_estimate.py
+python check_thresholds.py
