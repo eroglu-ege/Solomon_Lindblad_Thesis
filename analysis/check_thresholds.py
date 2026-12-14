@@ -8,7 +8,8 @@ by linear interpolation in log(x)-log(delta_P) between the two grid points aroun
 """
 import numpy as np
 import os
-from common import DATA
+
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 
 LEVELS = (0.01, 0.05)
 
@@ -30,8 +31,8 @@ p = np.load(os.path.join(DATA, "fig4_dephasing.npz"))
 
 curves = {"coupling (Delta=0, T1/T2=0.5)": (c["g_over_gamma_coh"], c["deltaP"]),
           "detuning": (d["g_over_sqrt"], d["deltaP"])}
-for j, g0 in enumerate(p["g_over_gamma_t"]):
-    curves[f"dephasing, g/gamma_t={g0:.3g}"] = (p["g_over_gamma_coh"][j], p["deltaP"][j])
+for j, g0 in enumerate(p["g_over_gamma_coh"][:, -1]):  # g/gamma_coh^(0), as in the Fig. 4.4 legend
+    curves[f"dephasing, g/gamma_coh^(0)={g0:.2f}"] = (p["g_over_gamma_coh"][j], p["deltaP"][j])
 
 lines = []
 for lev in LEVELS:

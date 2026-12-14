@@ -1,24 +1,24 @@
 level delta_P = 1%
   coupling (Delta=0, T1/T2=0.5)          x = 0.164
   detuning                               x = 0.052
-  dephasing, g/gamma_t=0.1               x = nan
-  dephasing, g/gamma_t=0.22              x = nan
-  dephasing, g/gamma_t=0.5               x = 0.128
-  dephasing, g/gamma_t=0.86              x = 0.107
-  dephasing, g/gamma_t=1                 x = 0.103
-  dephasing, g/gamma_t=1.95              x = 0.091
-  dephasing, g/gamma_t=3                 x = 0.086
+  dephasing, g/gamma_coh^(0)=0.06        x = nan
+  dephasing, g/gamma_coh^(0)=0.12        x = nan
+  dephasing, g/gamma_coh^(0)=0.28        x = 0.128
+  dephasing, g/gamma_coh^(0)=0.48        x = 0.107
+  dephasing, g/gamma_coh^(0)=0.56        x = 0.103
+  dephasing, g/gamma_coh^(0)=1.08        x = 0.091
+  dephasing, g/gamma_coh^(0)=1.67        x = 0.086
   -> on resonance: 0.164
   -> all runs (min): 0.052  [detuning]
 level delta_P = 5%
   coupling (Delta=0, T1/T2=0.5)          x = 0.396
   detuning                               x = 0.122
-  dephasing, g/gamma_t=0.1               x = nan
-  dephasing, g/gamma_t=0.22              x = nan
-  dephasing, g/gamma_t=0.5               x = nan
-  dephasing, g/gamma_t=0.86              x = 0.360
-  dephasing, g/gamma_t=1                 x = 0.337
-  dephasing, g/gamma_t=1.95              x = 0.269
-  dephasing, g/gamma_t=3                 x = 0.244
+  dephasing, g/gamma_coh^(0)=0.06        x = nan
+  dephasing, g/gamma_coh^(0)=0.12        x = nan
+  dephasing, g/gamma_coh^(0)=0.28        x = nan
+  dephasing, g/gamma_coh^(0)=0.48        x = 0.360
+  dephasing, g/gamma_coh^(0)=0.56        x = 0.337
+  dephasing, g/gamma_coh^(0)=1.08        x = 0.269
+  dephasing, g/gamma_coh^(0)=1.67        x = 0.244
   -> on resonance: 0.396
   -> all runs (min): 0.122  [detuning]
