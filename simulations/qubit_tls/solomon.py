@@ -1,8 +1,4 @@
 """
-solomon.py
-==========
-Solomon equations with thermal population AND pure dephasing.
-
 dP_q/dt = -gamma_q*(2*n_th_q+1)*(P_q - P_q^ss) - Gamma*(P_q - P_t)
 dP_t/dt = -gamma_t*(2*n_th_t+1)*(P_t - P_t^ss) + Gamma*(P_q - P_t)
 
@@ -11,18 +7,6 @@ P_ss = n_th/(2*n_th+1)
   Exchange rate (adiabatic elimination of the qubit-TLS coherence):
     gamma_coh = (gamma_q*(2n_q+1) + gamma_t*(2n_t+1))/2 + gamma_phi_q + gamma_phi_t
     Gamma = 2 g^2 gamma_coh / (Delta^2 + gamma_coh^2)
-    
-
-Physical meaning of gamma_phi in Solomon:
-    Pure dephasing broadens the TLS resonance linewidth without changing
-    its population decay rate. A broader linewidth means the TLS resonance
-    condition is relaxed (exchange possible further off-resonance) but the
-    peak exchange rate decreases. This HELPS Solomon's validity — faster
-    dephasing kills coherences sooner, making the incoherent rate-equation
-    picture more accurate.
-
-Reference: Solomon Phys.Rev.99,559(1955);
-           Ashhab, Johansson, Nori PRB 74,184415(2006)
 """
 
 import numpy as np
@@ -52,16 +36,9 @@ def evolve(
     """
     Solve the Solomon equations with thermal population and pure dephasing.
 
-    Parameters
-    ----------
-    wq, wt      : transition frequencies
-    g           : coupling strength
     gamma_q     : qubit relaxation rate (1/T1_q)
     gamma_t     : TLS relaxation rate   (1/T1_t)
-    gamma_phi_q : qubit pure dephasing rate (default 0)
-    gamma_phi_t : TLS pure dephasing rate   (default 0)
-    n_th_q      : thermal photon number at qubit frequency (default 0)
-    n_th_t      : thermal photon number at TLS frequency   (default 0)
+   
     t_end       : total time (default 8/gamma_q)
     n_steps     : time points
     P_q0        : initial qubit population (default 1.0)

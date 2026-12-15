@@ -1,47 +1,22 @@
 """
-lindblad.py
-===========
-Open-system evolution via the Lindblad master equation,
-with optional thermal population at finite temperature.
 
-PHYSICS SUMMARY
----------------
-The Lindblad master equation governs how a density matrix rho evolves
-when the system is coupled to an environment (bath):
-
-    drho/dt = -i[H, rho]                          <- coherent evolution
-              + sum_k D[L_k](rho)                  <- dissipation
+drho/dt = -i[H, rho]                             <- coherent evolution
+            + sum_k D[L_k](rho)                  <- dissipation
 
 where the dissipator is:
     D[L](rho) = L*rho*L† - (1/2){L†L, rho}
 
-AT ZERO TEMPERATURE (n_th = 0):
-    Each system can only lose energy to the bath.
-    Jump operators: sqrt(gamma) * sigma_-  (decay only)
-    Steady state: |gg><gg| (both ground)
 
-AT FINITE TEMPERATURE (n_th > 0):
-    The bath also drives the system upward (thermal excitation).
-    Each decay channel gamma splits into TWO processes:
+Steady-state excited population:
+    P_e^ss = n_th / (2*n_th + 1)
 
-        DECAY:      rate = gamma * (1 + n_th)    operator = sigma_-
-        EXCITATION: rate = gamma * n_th           operator = sigma_+
+    
+    n_th = 0    -> P_e^ss = 0      (zero temperature)
+    n_th = 0.01 -> P_e^ss = 0.005  (cold: ~20 mK superconducting qubit)
+    n_th = 0.1  -> P_e^ss = 0.083  (warm)
+    n_th -> inf -> P_e^ss -> 0.5   (infinite temperature, fully mixed)
 
-    Physical meaning:
-        - (1 + n_th): stimulated + spontaneous emission
-        - n_th: absorption from thermal bath
 
-    Steady-state excited population:
-        P_e^ss = n_th / (2*n_th + 1)
-
-    Examples:
-        n_th = 0    -> P_e^ss = 0      (zero temperature)
-        n_th = 0.01 -> P_e^ss = 0.005  (cold: ~20 mK superconducting qubit)
-        n_th = 0.1  -> P_e^ss = 0.083  (warm)
-        n_th -> inf -> P_e^ss -> 0.5   (infinite temperature, fully mixed)
-
-Reference: Breuer & Petruccione (2002), Ch. 3
-           Blais et al. Rev. Mod. Phys. 93, 025005 (2021), Sec. IV.C
 """
 
 import numpy as np
@@ -58,24 +33,13 @@ from utils.io import save
 
 def n_thermal(freq_GHz: float, temp_K: float) -> float:
     """
-    Mean thermal photon number at given frequency and temperature.
-
-    n_th = 1 / (exp(hbar*omega / kB*T) - 1)
-
     The conversion hbar/kB = 47.99 mK/GHz means:
         hbar*omega/kB [K] = freq_GHz * 47.99e-3
-
-    Parameters
-    ----------
-    freq_GHz : float  transition frequency in GHz
-    temp_K   : float  temperature in Kelvin
 
     Returns
     -------
     n_th : float  (dimensionless, >= 0)
 
-    Examples
-    --------
     n_thermal(5.0, 0.020) -> 0.0049  (5 GHz qubit at 20 mK)
     n_thermal(5.0, 0.100) -> 0.078   (5 GHz qubit at 100 mK)
     n_thermal(1.0, 0.050) -> 0.181   (1 GHz TLS at 50 mK)
@@ -92,13 +56,12 @@ def thermal_steady_state(n_th: float) -> float:
 
     P_e^ss = n_th / (2*n_th + 1)
 
-    Derivation: at steady state dP/dt = 0 with decay rate gamma*(1+n_th)
-    and excitation rate gamma*n_th gives this Boltzmann result.
+    at steady state dP/dt = 0 with decay rate gamma*(1+n_th)
 
-    Limits:
-        n_th = 0   -> 0.0   (ground state at T=0)
-        n_th = 0.1 -> 0.083
-        n_th -> inf -> 0.5  (fully mixed at T=inf)
+   
+    n_th = 0   -> 0.0   (ground state at T=0)
+    n_th = 0.1 -> 0.083
+    n_th -> inf -> 0.5  (fully mixed at T=inf)
     """
     return n_th / (2.0 * n_th + 1.0)
 
@@ -114,29 +77,12 @@ def build_jump_ops(
     n_th_t:      float = 0.0,
 ) -> list:
     """
-    Build Lindblad jump operators with thermal population.
-
     At n_th=0 (zero temperature):
         Only decay operators: sqrt(gamma) * sigma_-
 
     At n_th>0 (finite temperature):
         Decay:      sqrt(gamma * (1 + n_th)) * sigma_-
         Excitation: sqrt(gamma * n_th)       * sigma_+
-
-    WHY sqrt(rate)?
-    QuTiP computes D[L](rho) = L*rho*L† - (1/2){L†L, rho}.
-    The rate appears as L†L, so L = sqrt(rate)*operator gives
-    the correct rate in the dissipator.
-
-    Parameters
-    ----------
-    gamma_q, gamma_t     : relaxation rates (1/T1)
-    gamma_phi_q, _t      : pure dephasing rates
-    n_th_q, n_th_t       : thermal photon numbers (0 = zero temperature)
-
-    Returns
-    -------
-    list of qt.Qobj jump operators
     """
     o = ops()
     c_ops = []
@@ -200,17 +146,9 @@ def evolve(
     """
     Solve the Lindblad master equation for qubit + TLS.
 
-    Parameters
-    ----------
-    wq, wt      : transition frequencies
-    g           : coupling strength
     gamma_q     : qubit relaxation rate (1/T1_q)
     gamma_t     : TLS relaxation rate   (1/T1_t)
-    gamma_phi_q : qubit pure dephasing (default 0)
-    gamma_phi_t : TLS pure dephasing   (default 0)
-    n_th_q      : thermal photon number at qubit frequency (default 0)
-    n_th_t      : thermal photon number at TLS frequency   (default 0)
-                  Compute from physical units: n_thermal(freq_GHz, temp_K)
+
     t_end       : total time (default: 8/gamma_q)
     n_steps     : time points
     rho0        : initial density matrix (default: |eg><eg|)
